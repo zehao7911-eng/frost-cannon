@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#141e34" />
+  <title>FROST CANNON — 3D Christmas Fortress Demolition</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="state-ready">
+  <div id="portrait-stage">
+    <canvas id="game-canvas" aria-label="Frost Cannon 3D Christmas Fortress"></canvas>
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Minimal Non-Numerical Top Objective HUD -->
+    <header id="hud-top">
+      <div id="hud-left">
+        <div class="stage-pill">
+          <span id="hud-stage-num" class="stage-tag">STAGE 1/3</span>
+          <span id="hud-stage-name" class="stage-name">GINGERBREAD GATEHOUSE</span>
+        </div>
+        <div class="hud-subrow">
+          <span id="hud-targets" class="hud-chip target-chip">⛄ 2 LEFT</span>
+          <span id="hud-toys" class="hud-chip toy-chip">🎁 0/5 TOYS</span>
+        </div>
+      </div>
+
+      <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+        <svg id="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Subtle Contextual Tip / Split-Shot Prompt -->
+    <div id="aim-banner" class="hidden" aria-live="polite">Drag on the fortress to aim · Release to blast!</div>
+
+    <!-- Dramatic Stage Clear / Retry Banner -->
+    <div id="stage-banner" class="hidden" aria-live="polite">
+      <div id="stage-banner-title">GATEHOUSE DEMOLISHED!</div>
+      <div id="stage-banner-sub">Loading Candy-Cane Twin Towers...</div>
+    </div>
+
+    <!-- Out of Ammo Quick Retry Stage Overlay -->
+    <div id="retry-bar" class="hidden">
+      <div class="retry-card">
+        <div class="retry-title">OUT OF SNOWBALLS!</div>
+        <div class="retry-sub">Aim for the glowing red Ornament Bombs or crystal Ice Pillars!</div>
+        <button id="btn-retry-stage" type="button" class="cta-btn">RETRY THIS FORTRESS</button>
+      </div>
+    </div>
+
+    <!-- Tactile Special Ammo Rack (Tap any shot to load into the 3D brass cannon!) -->
+    <nav id="ammo-rack" class="hidden" aria-label="Special Cannon Ammo"></nav>
+
+    <!-- Minimal Open-and-Play Ready Overlay -->
+    <section id="ready-panel">
+      <div class="ready-card">
+        <div class="ready-kicker">CHRISTMAS DAY SNOWBALL SIEGE</div>
+        <h1 class="ready-title">FROST CANNON</h1>
+        <p class="ready-sub">Cheeky snowmen locked up Christmas toys inside 3 gingerbread fortresses! Drag to aim, release to shatter &amp; topple!</p>
+        <button id="btn-start" type="button" class="cta-btn">BLAST FIRST FORTRESS</button>
+      </div>
+    </section>
+
+    <!-- Compact Victory Showcase Reveal Card -->
+    <section id="reveal-panel" class="hidden">
+      <div class="reveal-card">
+        <div class="reveal-header">
+          <div>
+            <div class="reveal-kicker">ICE-KING TOPPLED!</div>
+            <h2 id="reveal-headline" class="reveal-headline">CHRISTMAS SAVED!</h2>
+          </div>
+          <div id="reveal-stars" class="stars-badge">★★★</div>
+        </div>
+        <p id="reveal-quip" class="reveal-quip">Every fortress flattened and all stolen Christmas toys rescued!</p>
+        <div class="reveal-stats">
+          <div class="stat-box"><span class="stat-k">FORTRESSES</span><span id="stat-stages" class="stat-v">3/3</span></div>
+          <div class="stat-box"><span class="stat-k">TOYS SAVED</span><span id="stat-toys" class="stat-v">5/5</span></div>
+          <div class="stat-box"><span class="stat-k">SHOTS</span><span id="stat-shots" class="stat-v">0</span></div>
+        </div>
+        <button id="btn-replay" type="button" class="cta-btn">PLAY AGAIN</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>
